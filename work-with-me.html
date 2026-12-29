@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>work with me — vela</title>
+  <meta name="description" content="Eric Helin — .NET/C# developer building evidence-first AI features.">
+  <link rel="icon" type="image/svg+xml" href="assets/vela.svg">
+  <meta name="robots" content="noindex">
+  <style>
+    :root {
+      --navy: #1e3a5f;
+      --amber: #fbbf24;
+      --black: #0f172a;
+      --white: #f8fafc;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+    }
+    main {
+      flex: 1;
+      max-width: 640px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 3rem;
+    }
+    .wordmark { height: 32px; }
+    .back {
+      font-family: "JetBrains Mono", "Courier New", monospace;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .back:hover { color: var(--navy); }
+
+    h1 {
+      font-size: 2rem;
+      color: var(--navy);
+      margin-bottom: 2rem;
+      line-height: 1.15;
+    }
+    h1 .accent {
+      color: var(--amber);
+      font-family: "JetBrains Mono", "Courier New", monospace;
+      font-size: 0.6em;
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .body-text {
+      font-size: 1.05rem;
+      color: var(--black);
+      margin-bottom: 1.25rem;
+    }
+    .body-text strong { color: var(--navy); }
+    .body-text em { color: var(--navy); font-style: normal; font-weight: 600; }
+
+    .offer-list {
+      list-style: none;
+      margin: 2rem 0;
+      padding: 1.5rem;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-left: 4px solid var(--amber);
+      border-radius: 8px;
+    }
+    .offer-list li {
+      padding: 0.4rem 0;
+      font-size: 1rem;
+      color: var(--black);
+    }
+    .offer-list li::before {
+      content: "→ ";
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    .cta {
+      margin-top: 2.5rem;
+      padding: 1.75rem;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 10px;
+      text-align: center;
+    }
+    .cta p {
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    .cta a {
+      display: inline-block;
+      padding: 0.85rem 1.75rem;
+      background: var(--amber);
+      color: var(--black);
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 8px;
+      transition: transform 0.15s;
+    }
+    .cta a:hover { transform: translateY(-1px); }
+
+    .note {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+      font-style: italic;
+    }
+
+    footer {
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    footer a { color: var(--navy); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 480px) {
+      main { padding: 2rem 1rem 3rem; }
+      h1 { font-size: 1.5rem; }
+      .body-text { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="top">
+      <img class="wordmark" src="assets/vela-wordmark.svg" alt="vela">
+      <a class="back" href="/">← back</a>
+    </div>
+
+    <h1>
+      <span class="accent">work with me</span>
+      The show is Vela. The guy making it also ships for a living.
+    </h1>
+
+    <p class="body-text">
+      I'm Eric Helin. <strong>.NET/C# developer</strong> for a decade and change, now building evidence-first AI features — because most AI features are vibes dressed as capability, and someone has to tell the difference.
+    </p>
+
+    <p class="body-text">
+      If you've got an LLM integration that <em>needs to actually work next quarter</em> — or one that's shipping now and you're not sure <em>how</em> — that's my lane.
+    </p>
+
+    <ul class="offer-list">
+      <li>Audit reviews of existing LLM features</li>
+      <li>Evidence-first integrations (guardrails, traces, receipts)</li>
+      <li>The .NET-shaped version of all of the above</li>
+    </ul>
+
+    <p class="body-text">
+      No decks. No AI-theater demos. Just the work and the proof that it does what you need it to.
+    </p>
+
+    <div class="cta">
+      <p>Want to talk?</p>
+      <a href="mailto:mostwiseone@gmail.com?subject=Work%20with%20Eric">mostwiseone@gmail.com</a>
+    </div>
+
+    <p class="note">
+      You found this page because someone sent you here or you dug. Both work.
+    </p>
+  </main>
+
+  <footer>
+    <a href="/">vela</a> · built in public by <a href="https://erichelin.wordpress.com" target="_blank" rel="noopener">Eric Helin</a>
+  </footer>
+</body>
+</html>

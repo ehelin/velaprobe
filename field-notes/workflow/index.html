@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log 01 · Workflow — vela</title>
+  <meta name="description" content="Log 01 of the Vela show: workflow. Canned steps with one trigger. Here's the first one.">
+  <link rel="icon" type="image/svg+xml" href="/assets/vela.svg">
+  <style>
+    :root {
+      --navy: #1e3a5f;
+      --amber: #fbbf24;
+      --black: #0f172a;
+      --white: #f8fafc;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --card: #ffffff;
+      --code-bg: #0f172a;
+      --code-text: #f8fafc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { min-height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+    }
+    main {
+      flex: 1;
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    /* Header strip */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: "JetBrains Mono", "Courier New", monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 2rem;
+    }
+    .top-nav a { color: var(--navy); text-decoration: none; font-weight: 700; }
+    .top-nav a:hover { text-decoration: underline; }
+
+    /* Log header */
+    .log-header {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .log-header .character { width: 80px; height: 80px; flex-shrink: 0; }
+    .log-header-text { flex: 1; min-width: 0; }
+    .log-label {
+      font-family: "JetBrains Mono", "Courier New", monospace;
+      font-size: 0.8rem;
+      color: var(--amber);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+    .log-title {
+      font-size: 1.9rem;
+      color: var(--navy);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 0.35rem;
+    }
+    .log-sub { color: var(--muted); font-size: 0.95rem; }
+
+    /* Section */
+    section { margin-bottom: 3rem; }
+    .section-label {
+      font-family: "JetBrains Mono", "Courier New", monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.9rem;
+    }
+    h2.section-head {
+      font-size: 1.15rem;
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Video placeholder */
+    .video-frame {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      aspect-ratio: 9/16;
+      background: var(--navy);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .video-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(251, 191, 36, 0.12), transparent 40%),
+        radial-gradient(circle at 70% 80%, rgba(251, 191, 36, 0.08), transparent 45%);
+    }
+    .video-frame .video-vela { width: 100px; height: 100px; position: relative; z-index: 1; margin-bottom: 1rem; }
+    .video-frame .video-label {
+      position: relative;
+      z-index: 1;
+      font-family: "JetBrains Mono", "Courier New", monospace;
+      font-size: 0.75rem;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+    .video-frame .video-note {
+      position: relative;
+      z-index: 1;
+      color: var(--white);
+      opacity: 0.6;
+      font-size: 0.85rem;
+      margin-top: 0.4rem;
+    }
+
+    /* Beats */
+    .beat { margin-bottom: 1.25rem; }
+    .beat-head {
+      font-family: "JetBrains Mono", "Courier New", monospace;
+      font-size: 0.75rem;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+    .beat-text {
+      font-size: 1rem;
+      color: var(--black);
+      padding: 0.85rem 1rem;
+      background: var(--card);
+      border-left: 3px solid var(--navy);
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* Code block */
+    .code-wrap { position: relative; }
+    .code-wrap pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 1.25rem 1.1rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: "JetBrains Mono", "Courier New", monospace;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .code-wrap .kw { color: #fbbf24; font-weight: 600; }
+    .code-wrap .str { color: #a7f3d0; }
+    .code-wrap .com { color: #94a3b8; font-style: italic; }
+    .code-wrap .fn { color: #93c5fd; }
+    .code-wrap .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(248, 250, 252, 0.1);
+      color: var(--white);
+      border: 1px solid rgba(248, 250, 252, 0.25);
+      border-radius: 6px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.75rem;
+      font-family: "JetBrains Mono", "Courier New", monospace;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .code-wrap .copy-btn:hover {
+      background: var(--amber);
+      color: var(--black);
+      border-color: var(--amber);
+    }
+
+    /* Demo */
+    .demo {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .demo-run {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .demo-run button {
+      padding: 0.85rem 1.4rem;
+      font-size: 1rem;
+      font-weight: 700;
+      background: var(--navy);
+      color: var(--white);
+      border: 2px solid var(--navy);
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .demo-run button:hover { background: var(--black); border-color: var(--black); }
+    .demo-run button:disabled { opacity: 0.5; cursor: wait; }
+    .demo-hint {
+      font-family: "JetBrains Mono", "Courier New", monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .demo-result {
+      margin-top: 1.25rem;
+      display: none;
+    }
+    .demo-result.shown { display: block; }
+    .demo-result.error .result-body { border-color: #fca5a5; background: #fef2f2; }
+    .result-label {
+      font-family: "JetBrains Mono", "Courier New", monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.5rem;
+    }
+    .result-body {
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      background: var(--white);
+    }
+    .result-title {
+      font-size: 1.1rem;
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .result-date {
+      font-family: "JetBrains Mono", "Courier New", monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+    .result-image {
+      width: 100%;
+      max-width: 100%;
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .result-explanation {
+      font-size: 0.9rem;
+      color: var(--black);
+      line-height: 1.55;
+    }
+
+    /* Links row */
+    .links-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .links-row a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1rem;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.15s;
+    }
+    .links-row a:hover {
+      border-color: var(--navy);
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    /* Footer */
+    footer {
+      padding: 2rem 1.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      align-items: center;
+    }
+    footer a { color: var(--navy); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* Mobile */
+    @media (max-width: 480px) {
+      main { padding: 1.5rem 1rem 3rem; }
+      .log-header .character { width: 60px; height: 60px; }
+      .log-title { font-size: 1.5rem; }
+      .video-frame { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="top-nav">
+      <a href="/">← vela</a>
+      <span>/ field notes / workflow</span>
+    </div>
+
+    <header class="log-header">
+      <img class="character" src="/assets/vela.svg" alt="Vela">
+      <div class="log-header-text">
+        <div class="log-label">Log 01 · Workflow</div>
+        <h1 class="log-title">Today I am a cron job.</h1>
+        <div class="log-sub">Canned steps with one trigger. Here is the first one.</div>
+      </div>
+    </header>
+
+    <section>
+      <div class="section-label">The video</div>
+      <div class="video-frame">
+        <img class="video-vela" src="/assets/vela.svg" alt="">
+        <div class="video-label">Log 01</div>
+        <div class="video-note">Video coming soon</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">The script</div>
+      <h2 class="section-head">Four beats, sixty seconds.</h2>
+
+      <div class="beat">
+        <div class="beat-head">Beat 1 · 0–6s · Hook</div>
+        <div class="beat-text">Hi, I am Vela and I am teaching myself AI from scratch so you can learn along with me.</div>
+      </div>
+
+      <div class="beat">
+        <div class="beat-head">Beat 2 · 6–34s · Concept</div>
+        <div class="beat-text">Today's topic is a workflow. For most AI developers, it is the most fundamental component of an AI system. If you've written a macro which is a repeatable piece of functionality (aka things like logging into a system or uploading a file), you understand what a workflow is. Canned steps with one trigger. In an AI system, any number of workflows will be called by the bot. Our AI system will explore the cosmos.</div>
+      </div>
+
+      <div class="beat">
+        <div class="beat-head">Beat 3 · 34–54s · Code + payoff</div>
+        <div class="beat-text">Here's the first workflow we will use. Every day at 9am, I call NASA and grab today's picture. You'll notice there's no AI in this code anywhere — because the workflow is the skeleton, and AI plugs in later.</div>
+      </div>
+
+      <div class="beat">
+        <div class="beat-head">Beat 5 · 54–60s · Forward hook</div>
+        <div class="beat-text">Tomorrow I'll teach myself how AI remembers things, and you can come along.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">The code</div>
+      <h2 class="section-head">The whole probe, in Python.</h2>
+      <div class="code-wrap">
+        <button class="copy-btn" id="copyBtn" type="button">Copy</button>
+<pre id="codeBlock"><span class="com">"""
+Vela, log 1 — workflow: NASA APOD daily probe.
+
+Teaches the workflow concept: canned steps triggered on a schedule.
+There is no AI in this code. Workflows come first; AI plugs in later.
+"""</span>
+
+<span class="kw">import</span> os
+<span class="kw">import</span> logging
+<span class="kw">import</span> requests
+
+logging.basicConfig(level=logging.INFO)
+log = logging.getLogger(<span class="str">"vela"</span>)
+
+NASA_APOD_URL = <span class="str">"https://api.nasa.gov/planetary/apod"</span>
+NASA_API_KEY = os.environ.get(<span class="str">"NASA_API_KEY"</span>, <span class="str">"DEMO_KEY"</span>)
+
+<span class="kw">def</span> <span class="fn">probe</span>():
+    r = requests.get(NASA_APOD_URL, params={<span class="str">"api_key"</span>: NASA_API_KEY})
+    today = r.json()
+    log.info(<span class="str">f"probed: {today['title']}"</span>)
+
+<span class="kw">if</span> __name__ == <span class="str">"__main__"</span>:
+    <span class="fn">probe</span>()</pre>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">Run it yourself</div>
+      <h2 class="section-head">Click the button. The probe runs in your browser.</h2>
+      <div class="demo">
+        <div class="demo-run">
+          <button id="runBtn" type="button">Run the probe</button>
+          <span class="demo-hint">calls api.nasa.gov · uses DEMO_KEY · no backend</span>
+        </div>
+        <div class="demo-result" id="demoResult">
+          <div class="result-label" id="resultLabel">Probed</div>
+          <div class="result-body">
+            <div class="result-title" id="resultTitle"></div>
+            <div class="result-date" id="resultDate"></div>
+            <img class="result-image" id="resultImage" alt="" hidden>
+            <div class="result-explanation" id="resultExplanation"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-label">Dig in</div>
+      <div class="links-row">
+        <a href="https://github.com/ehelin/velaprobe" target="_blank" rel="noopener">See the repo</a>
+        <a href="https://github.com/ehelin/velaprobe/commit/c546c55" target="_blank" rel="noopener">The commit</a>
+        <a href="https://github.com/ehelin/velaprobe/blob/main/probe.py" target="_blank" rel="noopener">probe.py</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>built in public · <a href="/">velaprobe.dev</a></span>
+  </footer>
+
+  <script>
+    // Copy code button
+    document.getElementById('copyBtn').addEventListener('click', function() {
+      var code = document.getElementById('codeBlock').innerText;
+      navigator.clipboard.writeText(code).then(function() {
+        var btn = document.getElementById('copyBtn');
+        var original = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(function() { btn.textContent = original; }, 1500);
+      });
+    });
+
+    // Run the probe (client-side JS port of probe.py)
+    document.getElementById('runBtn').addEventListener('click', function() {
+      var btn = document.getElementById('runBtn');
+      var resultBox = document.getElementById('demoResult');
+      var label = document.getElementById('resultLabel');
+      var title = document.getElementById('resultTitle');
+      var date = document.getElementById('resultDate');
+      var image = document.getElementById('resultImage');
+      var explanation = document.getElementById('resultExplanation');
+
+      btn.disabled = true;
+      btn.textContent = 'Probing…';
+      resultBox.classList.remove('shown', 'error');
+
+      fetch('https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY')
+        .then(function(r) {
+          if (!r.ok) throw new Error('NASA returned ' + r.status);
+          return r.json();
+        })
+        .then(function(data) {
+          label.textContent = 'Probed';
+          title.textContent = data.title || 'Untitled';
+          date.textContent = data.date || '';
+          if (data.media_type === 'image' && data.url) {
+            image.src = data.url;
+            image.alt = data.title || '';
+            image.hidden = false;
+          } else {
+            image.hidden = true;
+          }
+          explanation.textContent = data.explanation || '';
+          resultBox.classList.add('shown');
+          btn.textContent = 'Run again';
+          btn.disabled = false;
+        })
+        .catch(function(err) {
+          label.textContent = 'Probe failed';
+          title.textContent = 'The probe did not come back.';
+          date.textContent = '';
+          image.hidden = true;
+          explanation.textContent = String(err) + ' — try again in a moment. DEMO_KEY is rate-limited to 30 requests/hour per IP.';
+          resultBox.classList.add('shown', 'error');
+          btn.textContent = 'Try again';
+          btn.disabled = false;
+        });
+    });
+  </script>
+</body>
+</html>
